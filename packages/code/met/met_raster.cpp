@@ -262,7 +262,7 @@ static void city_row(const Scene &s, int y, uint8_t *out) {
           span(out, cx - (14 - up) * (b.w / 2) / 14, cx + (14 - up) * (b.w / 2) / 14, roof);
         else if (b.kind == 4)  // tiles or snow from the eaves in to the ridge
           span(out, b.x + up - 2, b.x + b.w + 1 - up, roof);
-        for (int x = b.x; s.yule_lights && b.kind == 4 && up == 1 && x < b.x + b.w; x += 3)  // lights along the eaves
+        for (int x = b.x; s.at.yule && b.kind == 4 && up == 1 && x < b.x + b.w; x += 3)  // lights along the eaves
           span(out, x, x, ix[C_WINDOW]);
         continue;
       }
@@ -337,9 +337,9 @@ static void cabin_row(const Scene &s, int y, uint8_t *out) {
     put(k + 1, corner - 1 - k, gable);  // the gable between its barge boards
     put(k - 1, k, white);
     put(corner - k, corner + 1 - k, white);
-    for (int x = corner + 3; s.yule_lights && k == 0 && x <= w + 1; x += 4)  // the lights along the eaves,
+    for (int x = corner + 3; s.at.yule && k == 0 && x <= w + 1; x += 4)  // the lights along the eaves,
       put(x, x, glass);
-    if (s.yule_lights && k % 3 == 1) {  // and up the gable
+    if (s.at.yule && k % 3 == 1) {  // and up the gable
       put(k, k, glass);
       put(corner - k, corner - k, glass);
     }
@@ -540,8 +540,8 @@ uint64_t drawn(const Scene &s) {
   use(C_CABIN_SHADE, s.cabin);
   use(C_STRAW, s.nek.x >= 0);
   use(C_DARK, s.nek.x >= 0 || s.snowman.x >= 0);
-  use(C_CABIN, s.nek.x >= 0 || s.snowman.x >= 0);          // the ribbon and the scarf
-  use(C_WINDOW, (s.cabin && s.at.yule) || s.yule_lights);  // the candles' arch, and the lights along the eaves
+  use(C_CABIN, s.nek.x >= 0 || s.snowman.x >= 0);  // the ribbon and the scarf
+  use(C_WINDOW, s.at.yule);                        // the candles' arch, and the lights along the eaves
   use(C_WHITE, s.cabin || birch || s.pole_x >= 0 || s.snowman.x >= 0);
   use(C_WINDOW, s.cabin && s.window_lit);
   return u;

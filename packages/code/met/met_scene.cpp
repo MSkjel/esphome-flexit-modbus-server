@@ -1301,9 +1301,9 @@ static void anemones(Scene &s, const Now &n) {
 }
 
 // What stands about home in winter. From Advent till the twentieth day of Christmas the julenek on its pole, in the
-// meadow off the cabin's gable in front of the spruce with the lights, and strings of lights along the eaves from
-// dusk to dawn. A snowman once 8 cm of snow lie, by the cabin's door, and a snow lantern lit there on a snowy
-// evening. In town they stand in the park, below the road, and the lights are on the old houses.
+// meadow off the cabin's gable in front of the spruce with the lights, and strings of lights along the eaves. A
+// snowman once 8 cm of snow lie, by the cabin's door, and a snow lantern lit there on a snowy evening. In town
+// they stand in the park, below the road, and the lights are on the old houses.
 static void yard(Scene &s, const Now &n) {
   // tall rows up from its foot: by the cabin at x from its middle, its foot down rows under its foundation, or in
   // the park at px from home
@@ -1313,9 +1313,8 @@ static void yard(Scene &s, const Now &n) {
         s.cabin ? std::min(s.cabin_y + down, H - 3) : std::clamp(s.land->hill[2][at] + 14, ROAD_NEAR + 2 + tall, H - 3);
     return Pt{(int16_t) at, (int16_t) (foot - tall)};
   };
-  s.yule_lights = n.yule && n.sun.el < -3;
   if (n.yule) {
-    s.nek = stand(EAVES_L - 9, 9, 34, NEK_UP);
+    s.nek = stand(EAVES_L - 9, 17, 34, NEK_UP);
     s.rgb[C_STRAW] = mix(mix(0x4A4630, 0xD8B45A, n.light), s.rgb[C_HILL + 2], n.fog / 200);
   }
   if (n.white && (n.o.snow_cm >= 8 || (std::isnan(n.o.snow_cm) && n.month <= 2)))
@@ -1329,7 +1328,7 @@ static void holidays(Scene &s, const Now &n, Rng &rng) {
   yard(s, n);
   if (n.season == 2)
     anemones(s, n);
-  if (n.yule && n.dark)  // from Advent till the twentieth day
+  if (n.yule)  // from Advent till the twentieth day
     xmas_lights(s);
   if (n.newyear && n.dark)
     fireworks(s, n);
