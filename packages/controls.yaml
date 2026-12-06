@@ -33,7 +33,7 @@ packages:
   max_timer_minutes: !include
     file: parts/setting_number.yaml
     vars: {id: max_timer_minutes, name: Max Timer Minutes, register: REG_CMD_MINUTES_MAX_TIMER, min: 0, max: 360,
-           unit: min, category: "", mode: AUTO}
+           unit: min, category: ""}
   filter_change_interval: !include
     file: parts/setting_number.yaml
     vars: {id: filter_change_interval, name: Filter Change Interval, register: REG_CMD_DAYS_FILTER_CHANGE_INTERVAL,
@@ -106,6 +106,7 @@ number:
     max_value: 30
     min_value: 10
     step: 0.5
+    mode: BOX
     update_interval: 1s
     lambda: |-
       float t = id(server)->fresh()

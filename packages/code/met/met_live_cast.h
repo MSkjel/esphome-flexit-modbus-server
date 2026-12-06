@@ -52,7 +52,6 @@ inline bool dry(const Scene &s) { return !wet(s.at); }
 inline bool by_day(const Scene &s) { return !s.at.dark && dry(s); }
 // when the picture has the sailboat out
 inline bool fine_at_sea(const Scene &s) { return s.ground == G_COAST && s.at.sun_el > 0 && s.at.wind < 10 && dry(s); }
-inline bool by_the_fire(const Scene &s) { return s.cabin && s.at.dark && s.window_lit; }
 
 // clang-format off: an act a line, whether it fits on the next, and the rest after it
 inline const Act ACTS[] = {
@@ -91,7 +90,7 @@ inline const Act ACTS[] = {
      [](const Scene &s) { return s.lighthouse && s.at.dark; }},
     {"The sailboat", RESIDENT, L_BOAT, {1, 1, 900}, sailboat, fine_at_sea},
     {"The lights on the spruce", RESIDENT, 0, {2, 2, 950}, spruce_lights,
-     [](const Scene &s) { return s.at.yule && s.at.dark && s.nlights && s.ground != G_CITY; }},
+     [](const Scene &s) { return s.at.yule && s.nlights && s.ground != G_CITY; }},
     {"The flag", RESIDENT, L_FLAG, {1, 1, FLAG_BYTES}, flag_up,
      [](const Scene &s) { return s.at.flag_up && s.pole_x >= 0; }, flag_up},
     {"The northern lights", RESIDENT, 0, {1, 1, 300}, northern_lights,
@@ -102,13 +101,14 @@ inline const Act ACTS[] = {
     {"Smoke from the chimney", RESIDENT, L_SMOKE, {1, 2, 1050}, chimney_smoke,
      [](const Scene &s) { return s.cabin && s.puffs; }, chimney_smoke, cabin_smoke, nullptr,
      [](const Scene &s) { return Room{0, s.puffs - 2, (s.puffs - 2) * 160}; }},
-    {"Firelight in the window", RESIDENT, 0, {1, 1, 1000}, firelight, by_the_fire, nullptr, cabin_at},
+    {"Firelight in the window", RESIDENT, 0, {1, 1, 1000}, firelight,
+     [](const Scene &s) { return s.cabin && s.at.dark && s.window_lit && !s.at.yule; }, nullptr, cabin_at},
     {"The antenna's light", RESIDENT, L_ANTENNA, {1, 1, 60}, beacon,
      [](const Scene &s) { return s.ground == G_CITY && s.at.sun_el < -3 && s.antenna.x >= 0; }},
     {"Light on the water", RESIDENT, 0, {1, 1, 650}, shimmer,
      [](const Scene &s) { return s.sea && dry(s); }},
     {"The advent star", RESIDENT, 0, {1, 1, 180}, advent_star,
-     [](const Scene &s) { return s.at.yule && s.cabin && !by_the_fire(s); }, nullptr, cabin_at},
+     [](const Scene &s) { return s.at.yule && s.cabin; }, nullptr, cabin_at},
     // who comes by them, with nothing of their own on the panel
     {"About the cabin", RESIDENT, 0, {}, about_the_cabin,
      [](const Scene &s) { return s.cabin && by_day(s); }, nullptr, cabin_at},

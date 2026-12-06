@@ -338,7 +338,6 @@ struct Scene {
   // and what stands about the cabin or in the park in winter, see yard_row(): the middle of the top of the
   // julenek's sheaf, the snowman's hat and the snow lantern
   Pt nek, snowman, lantern;
-  bool yule_lights;  // the string of lights along the cabin's eaves and gable is lit
   Pt egg[5];
   Light light[14];
   uint8_t neggs, nlights;
